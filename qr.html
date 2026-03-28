@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>QR Codes - TalentYug</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+
+  <script src="auth.js"></script>
+  <script>requireAuth()</script>
+
+  <style>
+    :root {
+      --primary: #005070;
+      --bg: #f7f8f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #6b7280;
+      --border: #e3e3e3;
+      --danger: #b42318;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .logo img {
+      height: 38px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary)
+    }
+
+    .logout {
+      background: rgba(180, 35, 24, .12);
+      color: var(--danger);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ===== SETTINGS DROPDOWN ===== */
+    .settings {
+      position: relative
+    }
+
+    .settings-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--primary);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .settings-btn:hover {
+      background: #f1f5f9
+    }
+
+    .settings,
+    .settings-btn,
+    .settings-menu {
+      z-index: 9999;
+      pointer-events: auto;
+    }
+
+    .settings-menu {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      width: 240px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, .12);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fade .15s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(-6px)
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .settings-menu a {
+      padding: 14px 18px;
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .settings-menu a:hover {
+      background: #f8fafc
+    }
+
+    .settings-menu a.active {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .settings-menu a+a {
+      border-top: 1px solid #f1f5f9
+    }
+
+    /* ===== HAMBURGER ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer
+    }
+
+    .hamburger span {
+      width: 22px;
+      height: 2px;
+      background: var(--text)
+    }
+
+    /* MOBILE MENU */
+.mobile-menu{
+  display:none;
+  flex-direction:column;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:14px 20px;
+}
+.mobile-menu a{
+  padding:10px 0;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+}
+.mobile-settings {
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mobile-settings .settings-btn {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+}
+.mobile-settings .settings-menu {
+  position: static;
+  box-shadow: none;
+  border: none;
+  padding-left: 12px;
+  width: 100%;
+  margin-top: 10px;
+  border-left: 2px solid var(--border);
+  border-radius: 0;
+}
+.mobile-settings .settings-menu a {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* LOGOUT */
+    .logout {
+      background: rgba(180, 35, 24, .12);
+      color: var(--danger);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* MOBILE MENU */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+
+    .mobile-menu a {
+      padding: 10px 0;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .mobile-menu a.active {
+      color: var(--primary)
+    }
+
+    /* ================= PAGE ================= */
+    .container {
+      max-width: 1400px;
+      margin: auto;
+      padding: 28px 20px 60px;
+    }
+
+    .page-head {
+      margin-bottom: 28px;
+    }
+
+    .page-head h1 {
+      margin: 0;
+      font-size: 26px;
+      color: var(--primary);
+    }
+
+    .page-head span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ================= GRID ================= */
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+
+    /* ================= CARD ================= */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .04);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: var(--primary);
+    }
+
+    /* ================= FORM ================= */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .control {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input,
+    select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .full {
+      grid-column: span 2
+    }
+
+    /* BUTTON */
+    .primary {
+      margin-top: 22px;
+      padding: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .primary:hover {
+      background: #00455f
+    }
+
+    /* PREVIEW */
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    #qrPreview {
+      width: 260px;
+      height: 260px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qrPreview canvas {
+      max-width: 220px
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px) {
+      .kpis {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:863px) {
+      .nav-links {
+        display: none
+      }
+
+      .hamburger {
+        display: flex
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    /* Large Tablets */
+    @media(max-width:1200px) {
+      .container {
+        padding: 24px 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Tablets */
+    @media(max-width:900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Small Tablets */
+    @media(max-width:768px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .container {
+        padding: 20px 16px;
+      }
+
+      .page-head h1 {
+        font-size: 22px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: span 1;
+      }
+
+      #qrPreview {
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+      }
+
+    }
+
+    /* Mobile Phones */
+    @media(max-width:480px) {
+
+      .navbar {
+        padding: 12px 16px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .logout {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+
+      .page-head h1 {
+        font-size: 20px;
+      }
+
+      .page-head span {
+        font-size: 13px;
+      }
+
+      .primary {
+        padding: 12px;
+        font-size: 14px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-left">
+      <div class="logo">
+        <img src="logo.png" alt="TalentYug">
+      </div>
+      <div class="nav-links">
+        <a href="Event.html">My Events</a>
+        <a href="Dashboard.html">Dashboard</a>
+        <a href="qr.html" class="active">QR Codes</a>
+        <a href="scanner.html">Scanner</a>
+        <a href="guest.html">Guest Lists</a>
+        <div class="settings">
+          <button class="settings-btn" data-settings-toggle>
+            Settings ▾
+          </button>
+          <div class="settings-menu" id="settingsMenu">
+            <a href="pre-registration.html">Pre-Registration Form</a>
+            <a href="pre-reg-submissions.html">Pre-Reg Submissions</a>
+            <a href="scanner-settings.html">Scanner Settings</a>
+            <a href="settings.html">Event Settings</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="logout" onclick="logout()">Logout</button>
+      <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="Event.html">My Events</a>
+    <a href="Dashboard.html">Dashboard</a>
+    <a href="qr.html" class="active">QR Codes</a>
+    <a href="scanner.html">Scanner</a>
+    <a href="guest.html">Guest Lists</a>
+    <div class="settings mobile-settings">
+      <button class="settings-btn" data-settings-toggle>
+        Settings ▾
+      </button>
+      <div class="settings-menu">
+        <a href="pre-registration.html">Pre-Registration Form</a>
+        <a href="pre-reg-submissions.html">Pre-Reg Submissions</a>
+        <a href="scanner-settings.html">Scanner Settings</a>
+        <a href="settings.html">Event Settings</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="container">
+    <div class="page-head">
+      <h1>QR Code Manager</h1>
+      <span>Create and preview secure event QR codes</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="section-title">QR Settings</div>
+
+        <div class="form-grid">
+          <div class="control">
+            <label>Dot Style</label>
+            <select id="dotStyle">
+              <option value="square">Square</option>
+              <option value="dots">Dots</option>
+              <option value="rounded">Rounded</option>
+            </select>
+          </div>
+
+          <div class="control">
+            <label>Corner Frame</label>
+            <select id="cornerSquare">
+              <option value="square">Square</option>
+              <option value="extra-rounded">Rounded</option>
+            </select>
+          </div>
+
+          <div class="control">
+            <label>Corner Dot</label>
+            <select id="cornerDot">
+              <option value="square">Square</option>
+              <option value="dot">Dot</option>
+            </select>
+          </div>
+
+          <div class="control">
+            <label>QR Color</label>
+            <input type="color" id="color" value="#005070">
+          </div>
+
+          <div class="control">
+            <label>Quantity</label>
+            <input type="number" id="qty" min="1" max="200" value="10">
+          </div>
+
+          <div class="control full">
+            <label>Logo (optional)</label>
+            <input type="file" id="logo" accept="image/*">
+          </div>
+        </div>
+
+        <button class="primary" onclick="generateQR()">Generate QR Codes</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Live Preview</div>
+        <div class="preview-wrap">
+          <div class="preview-label">Preview updates instantly</div>
+          <div id="qrPreview"></div>
+        </div>
+        <div id="generatedQrs" style="margin-top:20px"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Essential UI handlers (Menu and Settings Dropdown)
+    const menu = document.getElementById("mobileMenu");
+
+    function toggleMenu() {
+      menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+    }
+
+    /* AUTO-CLOSE MOBILE MENU ON DESKTOP */
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        menu.style.display = "none";
+      }
+    });
+
+    document.querySelectorAll("[data-settings-toggle]").forEach(btn => {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        e.preventDefault();
+        
+        let menuTarget = this.nextElementSibling;
+        
+        // close others
+        document.querySelectorAll(".settings-menu").forEach(m => {
+          if (m !== menuTarget) m.style.display = "none";
+        });
+
+        if (menuTarget) {
+          menuTarget.style.display = menuTarget.style.display === "flex" ? "none" : "flex";
+        }
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest('.settings')) {
+        document.querySelectorAll(".settings-menu").forEach(m => {
+          m.style.display = "none";
+        });
+      }
+    });
+
+    let qr;
+
+    function renderPreview() {
+      const color = document.getElementById("color").value;
+      const dotStyle = document.getElementById("dotStyle").value;
+      const cornerSquare = document.getElementById("cornerSquare").value;
+      const cornerDot = document.getElementById("cornerDot").value;
+      const logoInput = document.getElementById("logo");
+
+      document.getElementById("qrPreview").innerHTML = "";
+
+      qr = new QRCodeStyling({
+        width: 220,
+        height: 220,
+        data: "TY-QR-DEMO-001",
+        dotsOptions: { color, type: dotStyle },
+        cornersSquareOptions: { type: cornerSquare, color },
+        cornersDotOptions: { type: cornerDot, color },
+        image: logoInput.files[0] ? URL.createObjectURL(logoInput.files[0]) : "",
+        imageOptions: { margin: 6, imageSize: .3 },
+        backgroundOptions: { color: "#ffffff" }
+      });
+
+      qr.append(document.getElementById("qrPreview"));
+    }
+
+    ["dotStyle", "cornerSquare", "cornerDot", "color", "logo"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderPreview);
+    });
+
+    renderPreview();
+    function generateQR() {
+      const qty = Math.max(1, Math.min(200, Number(document.getElementById("qty").value) || 1));
+      const color = document.getElementById("color").value;
+      const dotStyle = document.getElementById("dotStyle").value;
+      const cornerSquare = document.getElementById("cornerSquare").value;
+      const cornerDot = document.getElementById("cornerDot").value;
+      const logoInput = document.getElementById("logo");
+      const logo = logoInput.files[0] ? URL.createObjectURL(logoInput.files[0]) : "";
+      const container = document.getElementById("generatedQrs");
+      container.innerHTML = `<div class="section-title">Generated Codes</div>`;
+
+      for (let i = 0; i < qty; i++) {
+        const codeValue = `TY-QR-${String(Date.now()).slice(-6)}-${String(i + 1).padStart(3, "0")}`;
+        const card = document.createElement("div");
+        card.style.border = "1px solid var(--border)";
+        card.style.borderRadius = "16px";
+        card.style.padding = "16px";
+        card.style.marginTop = "12px";
+        card.style.background = "#fff";
+        const qrHolder = document.createElement("div");
+        qrHolder.style.width = "180px";
+        qrHolder.style.height = "180px";
+        qrHolder.style.margin = "0 auto 12px";
+        card.innerHTML = `<div style="font-weight:600; margin-bottom:8px">${codeValue}</div><button class="primary" style="margin-top:12px" type="button">Download PNG</button>`;
+        card.insertBefore(qrHolder, card.children[1]);
+        container.appendChild(card);
+
+        const instance = new QRCodeStyling({
+          width: 180,
+          height: 180,
+          data: codeValue,
+          dotsOptions: { color, type: dotStyle },
+          cornersSquareOptions: { type: cornerSquare, color },
+          cornersDotOptions: { type: cornerDot, color },
+          image: logo,
+          imageOptions: { margin: 6, imageSize: .3 },
+          backgroundOptions: { color: "#ffffff" }
+        });
+        instance.append(qrHolder);
+        card.querySelector("button").addEventListener("click", () => instance.download({ name: codeValue, extension: "png" }));
+      }
+    }
+  </script>
+</body>
+
+</html>
+
